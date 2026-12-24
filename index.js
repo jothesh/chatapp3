@@ -1,5 +1,6 @@
 const person = (prompt("Enter your name", "Guest") || "Guest").trim().slice(0, 40);
-const socket = io("/chat", { query: { name: person } });
+const chatServerUrl = window.CHAT_SERVER_URL || `${window.location.protocol}//${window.location.hostname}:3000/chat`;
+const socket = io(chatServerUrl, { query: { name: person } });
 
 const msgerForm = get(".msger-inputarea");
 const msgerInput = get(".msger-input");
